@@ -41,3 +41,7 @@ overrides:
   # monaco-editor 0.57.0 pins dompurify 3.4.15 (GHSA-cg2g-xh64-v4q7, GHSA-mrv2-3pqr-j5jr and
   # three low advisories); 3.4.17 fixes them all and is a patch release of the same line.
   dompurify: 3.4.17
+  # httpsnippet 3.0.10 (through starlight-openapi in apps/docs) pins form-data 4.0.4
+  # (GHSA-hmw2-7cc7-3qxx, high: CRLF injection via unescaped multipart field names and
+  # filenames); 4.0.6 fixes it and is a patch release of the same line.
+  form-data: 4.0.6
