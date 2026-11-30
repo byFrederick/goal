@@ -71,7 +71,8 @@ dropped once its parent depends on a fixed version itself.
 | Package | Forced to | Why | Assessment |
 | --- | --- | --- | --- |
 | `dompurify` (through `monaco-editor` 0.57.0, which pins 3.4.15) | 3.4.17 | GHSA-cg2g-xh64-v4q7 (critical: `SAFE_FOR_TEMPLATES` bypass in shadow-root content with DOM output), GHSA-mrv2-3pqr-j5jr (high: `IN_PLACE` with node-removing hooks), GHSA-p98j-92pf-mc4p, GHSA-6688-9rhm-gjv2, GHSA-c6gr-qvv4-5v3f (low: `IN_PLACE`, `PARSER_MEDIA_TYPE` xhtml) | Not exploitable as Goal uses it: Monaco's sanitizer (`vs/base/browser/domSanitize.js`) renders hover and diagnostic markdown with DOMPurify and uses none of `SAFE_FOR_TEMPLATES`, `IN_PLACE` or `PARSER_MEDIA_TYPE`; the editor shows the organization's own definitions and Goal's JSON Schemas; the SPA's CSP allows no inline script. Fixed anyway: Monaco imports a copy of DOMPurify it ships, so `apps/web/vite.config.ts` points that import at the `dompurify` package, and the override makes it 3.4.17 (the built `monaco-editor` chunk carries 3.4.17). |
+| `form-data` (through `httpsnippet` 3.0.10, which pins 4.0.4, in `starlight-openapi` for the docs site) | 4.0.6 | GHSA-hmw2-7cc7-3qxx (high: CRLF injection in form-data via unescaped multipart field names and filenames) | Not exploitable as Goal uses it: httpsnippet generates request snippets at docs build time from the repository's own OpenAPI contract, and the docs site it builds is static output served at `/docs`; no Goal process parses that multipart output. Fixed anyway: 4.0.6 is a patch release of the same line. |
 
 ### Exceptions
 
-None: `pnpm audit --prod` reports no known vulnerability (2026-10-24).
+None: `pnpm audit --prod` reports no known vulnerability (2026-11-30).
